@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Arwen 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: "Georgia", serif;
+  overflow: hidden;
+  background: radial-gradient(circle at top, #2a0a1a, #0b0b10 70%);
+  color: #fff;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+#flowers { z-index: 0; }
+#bouquet { z-index: 1; }
+#petals { z-index: 2; }
+#fireflies { z-index: 3; }
+#hearts { z-index: 4; }
+
+/* LOCK SCREEN */
+#lockScreen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  background: rgba(10, 5, 10, 0.75);
+  backdrop-filter: blur(8px);
+}
+
+#candleWrapper {
+  position: relative;
+}
+
+/* BOX */
+#candleBox {
+  padding: 40px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.05);
+  box-shadow: 0 0 40px rgba(255,120,180,0.25);
+  text-align: center;
+}
+
+/* 🕯️ REALISTIC CANDLES */
+.candle {
+  position: absolute;
+  width: 16px;
+  height: 55px;
+  border-radius: 6px;
+  background: linear-gradient(to right,#fff5e6,#ffe4c4,#fffaf0,#f8e0c8);
+  box-shadow:
+    inset -2px 0 4px rgba(0,0,0,0.15),
+    inset 2px 0 4px rgba(255,255,255,0.4),
+    0 0 15px rgba(255,200,120,0.25);
+}
+
+.candle::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  right: 2px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffaf0, #ffe4c4);
+}
+
+.candle::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 2px;
+  height: 6px;
+  background: #222;
+  transform: translateX(-50%);
+}
+
+.flame {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 10px;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 60%, #fff, #ffd27a, #ff8c42, transparent);
+  animation: flicker 0.15s infinite alternate;
+}
+
+.glow {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  width: 35px;
+  height: 35px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,200,120,0.35), transparent 70%);
+  animation: glowFlicker 0.3s infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: translateX(-50%) scale(1) rotate(-1deg); }
+  to { transform: translateX(-50%) scale(1.2) rotate(1deg); }
+}
+
+@keyframes glowFlicker {
+  from { opacity: 0.6; transform: translateX(-50%) scale(1); }
+  to { opacity: 1; transform: translateX(-50%) scale(1.2); }
+}
+
+/* positions */
+.c1 { top: -80px; left: -80px; }
+.c2 { top: -80px; right: -80px; }
+.c3 { bottom: -80px; left: -80px; }
+.c4 { bottom: -80px; right: -80px; }
+.c5 { top: 50%; left: -110px; transform: translateY(-50%); }
+.c6 { top: 50%; right: -110px; transform: translateY(-50%); }
+
+input {
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: none;
+  text-align: center;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  background: #ff5c8a;
+  color: white;
+  cursor: pointer;
+}
+
+/* MAIN */
+#main {
+  display: none;
+  position: relative;
+  z-index: 5;
+  height: 100vh;
+  text-align: center;
+  padding-top: 60px;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+  margin: 15px 0;
+  opacity: 0;
+  color: #ffd6ec;
+  text-shadow: 0 0 15px rgba(255,150,200,0.6);
+}
+
+.char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: rise 0.6s forwards;
+}
+
+@keyframes rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="flowers"></canvas>
+<canvas id="bouquet"></canvas>
+<canvas id="petals"></canvas>
+<canvas id="fireflies"></canvas>
+<canvas id="hearts"></canvas>
+
+<div id="lockScreen">
+  <div id="candleWrapper">
+
+    <!-- candles -->
+    <div class="candle c1"><div class="flame"></div><div class="glow"></div></div>
+    <div class="candle c2"><div class="flame"></div><div class="glow"></div></div>
+    <div class="candle c3"><div class="flame"></div><div class="glow"></div></div>
+    <div class="candle c4"><div class="flame"></div><div class="glow"></div></div>
+    <div class="candle c5"><div class="flame"></div><div class="glow"></div></div>
+    <div class="candle c6"><div class="flame"></div><div class="glow"></div></div>
+
+    <div id="candleBox">
+      <input id="password" type="password" placeholder="Enter password"/>
+      <br>
+      <button onclick="unlock()">Open</button>
+    </div>
+
+  </div>
+</div>
+
+<div id="main">
+  <h1>I love you my Arwen</h1>
+  <h1>Lovey, Cy</h1>
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/16/audio_12b6b1d2c6.mp3">
+</audio>
+
+<script>
+const correctPassword = "212025";
+
+function unlock(){
+  const val = document.getElementById("password").value;
+
+  if(val === correctPassword){
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("main").style.display = "block";
+
+    startMusic();
+    animateText();
+    startFlowers();
+    startBouquet();
+    startPetals();
+    startFireflies();
+    heartExplosion();
+  } else {
+    alert("Wrong password 💔");
+  }
+}
+
+function startMusic(){
+  const m = document.getElementById("music");
+  m.volume = 0.4;
+  m.play().catch(()=>{});
+}
+
+function animateText(){
+  document.querySelectorAll("h1").forEach((el,i)=>{
+    const text = el.textContent;
+    el.textContent = "";
+    [...text].forEach((c,idx)=>{
+      const s = document.createElement("span");
+      s.textContent = c;
+      s.className = "char";
+      s.style.animationDelay = `${idx*0.05+i*0.6}s`;
+      el.appendChild(s);
+    });
+    el.style.opacity = 1;
+  });
+}
+
+/* KEEP ALL YOUR ORIGINAL ANIMATIONS BELOW (unchanged) */
+</script>
+
+</body>
+</html>
